@@ -1,19 +1,31 @@
 # 후속 후보
 
-착수·우선순위·게임 변경을 승인한 목록이 아니다. C는 담당 문서에서 다룬 쟁점, B는 [관찰 기록](../history/sessions/AUDIT.md)의 재현 번호다. 실행 요청을 받으면 해당 범위만 ACTIVE로 옮긴다.
+착수·우선순위·게임 변경을 승인한 목록이 아니다. C는 담당 문서에서 다룬 쟁점, B는 [관찰 항목 추적](../claude/source-code/docs/TESTING.md#관찰-항목-추적)의 번호다. 실행 요청을 받으면 해당 범위만 ACTIVE로 옮긴다.
 
 | 작업 | 상태와 선행 조건 | 완료 기준 후보 |
 |---|---|---|
 | 실행 환경과 이동축 | UNKNOWN · [C02·03](../technical/ARCHITECTURE.md) | 카메라, 수평·높이·깊이축, 웹 시험과 이식 범위가 결정됨 |
-| 승인된 순간이동 | APPROVED 방향 / NOT_STARTED · [C06·09](../design/COMBAT.md)와 [C24](../design/PROGRESSION.md) 대기 | 벽·공중·발판·낙사·실패·자원·충전·무적, 도착 강타와 기존 C 계열 및 적 갈고리 독립 검증 |
+| [승인된 순간이동](#순간이동-결정-순서) | APPROVED 방향 / NOT_STARTED · [C06·09](../design/COMBAT.md)와 [C24](../design/PROGRESSION.md) 대기 | 벽·공중·발판·낙사·실패·자원·충전·무적, 도착 강타와 기존 C 계열 및 적 갈고리 독립 검증 |
 | 입력과 공격 전환 | 우선순위 원칙 외 미결 · [C07–10·15–16](../design/COMBAT.md), B02–09·13 | 타별 준비·타격·필수/자유 회수와 예약표, 경직·동시 입력·강화 충돌의 결과가 결정됨 |
 | 소환 연출과 도트 | 소환 방향 APPROVED / 웹 NOT_STARTED · [C14](../design/PRESENTATION.md) | 원본 파일 대조 후 대기·1·2타 발/소환점·판정·정지·빗나감 검증. 지상 3타·공중·강타는 별도 제작 대상 |
 | 재시작과 회귀 신뢰성 | 관찰됨 · B01·14·27 | 모든 재시작 경로의 초기화와 길이가 다른 기록 실패 판정 확인. 사망·재시작·공중·강타·충분한 홀드 장면 추가 검토 |
 | 감옥 전투와 보스 | DRAFT · [C21·23·25](../design/STAGES.md)·[C26](../design/SKILLS.md), B16–26 | 적·벽·발판에서 이동 없이도 교전 가능, CC·투척 예외·보스 1페이즈와 클리어 조건 검토. 그로기는 보류 |
-| 보상과 성장 | DRAFT · [C17–20·27](../design/AUGMENTS.md)·[C22·24](../design/PROGRESSION.md), B10–12 | 엘리트 보상·개봉·해금과 고유 규칙 결정. 과부하·연소·선고·사신의 계약 의존성 및 처형 5 도달 검토 |
+| 보상과 성장 | DRAFT · [C17–20·27](../design/AUGMENTS.md)·[C22·24](../design/PROGRESSION.md), B10–12·15 | 엘리트 보상·개봉·해금과 고유 규칙 결정. 과부하·연소·선고·사신의 계약 의존성 및 처형 5 도달 검토 |
 | 후속 콘텐츠 | DRAFT · [C28](../design/STAGES.md) | 상점·이벤트·제단·분기, 보조 슬롯, 성장 저장, 성흔 단계, 다음 지역 범위 결정. 분동형 진화 보류 |
 | 동료와 서사 | 핵심 사건 APPROVED / 웹 NOT_STARTED · [C29–33](../design/WORLD.md) | 종족·식별 단서·도입·재회·희생의 일관성과 일반 엔딩 정보 노출 점검 |
 | 기술 후속 | UNKNOWN · B28–30 | lockfile 버전·배포 대상·Playwright 환경 확인, UI·터치·합성음·튜닝 패널 범위 결정 |
+
+## 순간이동 결정 순서
+
+[C04](../design/COMBAT.md#이동과-도착)의 교체 범위는 플레이어 갈고리 이동이다. 아래 순서는 결정 사이의 의존 관계를 보여 준다. 웹 시험만 요청된 경우에는 현행 측면 좌표에서 시험할 범위를 정할 수 있다.
+
+| 먼저 확인할 조건 | 그 결과로 정할 사항 | 영향받는 경로 |
+|---|---|---|
+| [실행 대상·이동축 C02·03](../technical/ARCHITECTURE.md) | [C06](../design/COMBAT.md#이동과-도착) 기본 대시 유지 여부, 방향·거리, 벽·발판·낙사와 유효 도착점 | `playerDash`, `physics`, `world` |
+| 도착 성공·실패, 지상·공중 구분 | 소모·충전·무적, 공중 속도·점프 횟수, 도착 이벤트 발생 조건 | `chain.updateZip`, `playerSlam.onChainArrive` |
+| 도착 이벤트와 입력 가능 시점 | [C07·09·10·15·16](../design/COMBAT.md) 예약 X와 새 X, 강타·기존 콤보·강화의 우선순위 | `player.update`, `airMoves.pickSpecialStep`, `inertia.updateBurstInput` |
+| 기본 이동 비용과 충전 방식 | [C24 해금](../design/PROGRESSION.md#c24-이동-해금-unknown), [반동·천장 사냥꾼](../design/SKILLS.md), [바람걸음·포획자](../design/AUGMENTS.md)의 계승 범위 | `skills`, `player.onKill`, `hudSlots` |
+| 확정된 도착·입력·비용 규칙 | [표현](../design/PRESENTATION.md)과 [회귀 검사](../claude/source-code/docs/TESTING.md)에서 HUD·터치·강타 동작 대조 | C 당기기·결박선·요요 복귀·폭풍 보유 대상·적 갈고리도 별도 검사 |
 
 ## 외부 작업 번호
 

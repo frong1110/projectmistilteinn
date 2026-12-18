@@ -17,8 +17,31 @@
 | 도트, Aseprite, F21, HUD, 음향 | [표현](../design/PRESENTATION.md) C14 | playerWeapon, effects, hudSlots, audio, data/game.json |
 | Canvas, Unity, 카메라, 모듈, 빌드 | [아키텍처](../technical/ARCHITECTURE.md) C02·03 | main, gameState, data/index |
 
+## 주요 기획과 웹 구현 대조
+
+기획 열은 담당 명세의 승인 범위, 웹 열은 [0.9.1 구현표의 사용 경로](../claude/source-code/docs/IMPLEMENTED.md#사용-경로) 기준이다. 표와 다른 동작을 발견하면 해당 명세와 실제 코드를 먼저 대조한다.
+
+| 대상 | 기획 | 웹 | 확인 심볼 |
+|---|---|---|---|
+| [C04 플레이어 갈고리 이동](../design/COMBAT.md#이동과-도착) | DEPRECATED | IMPLEMENTED · 시험 트리 | `chain.updateZip` |
+| [C04 순간이동](../design/COMBAT.md#이동과-도착) | APPROVED · 세부 C06 DRAFT | NOT_STARTED | 교체 대상 `playerDash.useDash` |
+| [C04 도착 후 선택 강타](../design/COMBAT.md#이동과-도착) | APPROVED · 연계 우선순위 C09 UNKNOWN | IMPLEMENTED · 사슬 대시 도착 시 | `playerSlam.onChainArrive` → `airMoves.pickSpecialStep` |
+| [C11 강화 소비 단계](../design/COMBAT.md#관성-및-강화) | UNKNOWN | IMPLEMENTED · 분동 1단계부터 | `inertia.updateBurstInput` |
+| [C05 마법진 소환](../design/SKILLS.md#사슬꾼) | APPROVED | NOT_STARTED | 기존 그리기 `playerWeapon.drawChainWhip` |
+| [C14 신규 도트와 판정 연동](../design/PRESENTATION.md#에셋-확인-상태) | DRAFT | NOT_STARTED | 기존 판정 `playerWeapon.attackHitTest` |
+| [C24 정식 이동 해금](../design/PROGRESSION.md#c24-이동-해금-unknown) | UNKNOWN | NOT_STARTED | `skills.branchChoices` |
+
 ## 검증과 과거 기록
 
 - [구현표](../claude/source-code/docs/IMPLEMENTED.md)에서 영향을 받는 심볼을 찾고 [검사표](../claude/source-code/docs/TESTING.md)에서 해당 절을 확인한다.
-- D01–D13, T01–T06, G01–G63은 [원문 대응표](../history/sessions/IMPORT.md), B01–B30은 [관찰 기록](../history/sessions/AUDIT.md)에 있다. 1차 보고의 선택지 B1–B10과 관찰 ID는 다르다.
-- [결정 근거](../history/decisions/BASELINE.md) · [폐기·대체 범위](../history/deprecated/README.md) · [웹판 변경 이력](../claude/source-code/CHANGELOG.md). 조사할 때만 연다.
+- [관찰 항목 추적](../claude/source-code/docs/TESTING.md#관찰-항목-추적)에서 B 번호별 처리 상태를 확인한다. 1차 보고의 선택지 B1–B10과 관찰 ID B01–B30은 별개다.
+
+과거 자료는 아래 질문이 남을 때만 해당 항목을 연다.
+
+| 확인할 질문 | 찾아갈 기록 |
+|---|---|
+| 무엇을 왜 승인했는가? | [결정 근거](../history/decisions/BASELINE.md) DEC 번호 |
+| 어떤 조건에서 재현했는가? | [최초 관찰 기록](../history/sessions/AUDIT.md) B 번호 |
+| 원문은 어디에 있는가? | [원문 대응표](../history/sessions/IMPORT.md) D01–D13, T01–T06, G01–G63 |
+| 구안 중 무엇이 유지되는가? | [폐기·대체 범위](../history/deprecated/README.md) |
+| 어느 웹 버전에서 바뀌었는가? | [웹판 변경 이력](../claude/source-code/CHANGELOG.md) |

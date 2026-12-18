@@ -2,6 +2,17 @@
 
 기준은 [버전](../package.json)과 [실행 소스](../src/)다. 본문은 웹에서 확인된 범위이며 채택 여부는 [기획 목차](../../../memory/INDEX.md)에서 확인한다. 수치는 [JSON 진입점](../src/data/index.js)과 실제 소비 코드를 우선한다. 아래 IMPLEMENTED는 코드 경로가 존재함을 뜻한다. [관찰 기록](../../../history/sessions/AUDIT.md)에 적힌 좁은 조건 외에는 전체 플레이 검증을 주장하지 않는다.
 
+## 사용 경로
+
+| 경로 | 사용할 수 있는 기능 | 코드·설정 근거 |
+|---|---|---|
+| 일반 런 · 메뉴 → 버려진 감옥 | 기본 대시와 C 당기기. 시작 시 결박·투척·분동 중 한 갈래의 1단계를 한 번 선택한다. 전투 보상은 상자 증강이다. | `run.startStage`, `openStagePick`, `game.stageStartPicks`, `chestChoices` |
+| 시험 트리 · K | 갈래 2·3단계, 사슬 대시·반동·천장 사냥꾼을 직접 켜고 끈다. 사슬 대시 도착 후 전방 강타도 여기서 시험한다. T는 태그 페이지, Q는 검 전환이다. | `screens.updateTree`, `SkillTree.toggle`, `dash_chain` |
+| 직접 주소 · `?level=stage1` | 고정 순서로 감옥 방을 순회한다. 메뉴의 무작위 방 추첨과 시작 갈래 선택을 거치지 않는다. | `main.js`의 `levelParam`, `GAME.stages` |
+| 시험 맵 · 메뉴 또는 직접 주소 | 결박 시험장 `?level=bind`, 옛 시험장 `?level=level1` | `game.stageMenu`, `LEVELS` |
+| 코드만 존재 · 일반 런에서 미사용 | 첫 선택 이후 갈래 후보 계산, 회귀 호환용 구 이동 트리 | `branchChoices`, `stageStartPicks = 1`, `dashLegacy` |
+| 정식 해금 미구현 | 엘리트 보상·상점으로 이동 단계를 얻는 경로는 [C24 구안](../../../design/PROGRESSION.md#c24-이동-해금-unknown)에만 있다. | `branchChoices`에서 이동 제외 |
+
 ## 입력과 이동 · IMPLEMENTED
 
 `input.js`가 가상 키와 물리 키의 누름 전환을 합친다. `player.js`는 가속, 가변 높이 2단 점프, 코요테 타임, 버퍼, 착지, 일방향 발판 아래+점프를 처리한다. `dropTop`으로 해당 발판 충돌만 해제한다. 낙사는 스폰으로 리스폰한다.
@@ -31,8 +42,7 @@ Shift는 기본 무적 대시다. K 시험 트리에서 `dash_chain`을 얻으�
 
 ## 런과 UI · IMPLEMENTED
 
-- 메뉴에서 감옥을 시작하면 첫 갈래는 이동 제외 3개 중 하나다. `branchChoices`에 후속 후보 알고리즘이 있지만 현재 시작 선택은 1회다. K 화면의 이동·태그, Q 시험 검, T 페이지는 정식 해금 경로와 구별한다.
-- `stageRoomPlan`은 cells 고정 → 난이도 상한 1/2/2/3/3 안에서 중복 없이 전투방 총 4~5개 → exec다. 끝나면 같은 목록을 반복한다. [방 구성](../src/data/game.json)과 [배치 원본](../src/data/levels/)을 함께 확인한다. `?level=stage1`은 전투 7+엘리트 1의 고정 순서다. `bind`와 `level1`은 시험장이다.
+- `stageRoomPlan`은 cells 고정 → 난이도 상한 1/2/2/3/3 안에서 중복 없이 전투방 총 4~5개 → exec다. 끝나면 같은 목록을 반복한다. [방 구성](../src/data/game.json)과 [배치 원본](../src/data/levels/)을 함께 확인한다. 직접 주소의 고정 목록은 전투 7+엘리트 1이다.
 - 전멸 후 상자에서 ↑로 증강 3택 1을 연다. 모든 상자를 열어야 문이 열린다. 두 문은 현재 같은 다음 방으로 이어진다. 마우스 클릭·키보드·터치 두 번으로 선택한다.
 - HP 0은 게임 오버 화면과 도달 방을 표시한다. 0.8초 후 Enter/Space/X/클릭으로 재시작한다. 메뉴 시작은 `startStage`, 직접 주소는 `resetRun`이다. 메뉴 시작에서 Esc는 스테이지 선택이다.
 - PC 왼쪽 아래, 터치는 패드 옆에 슬롯과 하트를 그린다. 공격은 관성 칸, 대시는 충전 배지와 잔여 대기를 표시한다. Tab은 일시 정지·목록 스크롤·스탯 표시다. 캔버스 960×540 중 하단 80px는 UI다. 음향은 `audio.js`의 임시 합성음이다.
