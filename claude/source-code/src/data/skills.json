@@ -1,0 +1,599 @@
+{
+  "pickOnRoomClear": false,
+  "choiceCount": 3,
+  "roomClearDelay": 0.7,
+  "trees": {
+    "chainWeapon": {
+      "name": "사슬 (무기)",
+      "branches": [
+        "결박",
+        "투척",
+        "분동"
+      ],
+      "skills": [
+        {
+          "id": "cw_bind",
+          "name": "감기",
+          "description": "끝부분 적중 시 1초 속박, 사슬은 3초 유지 (최대 3명, 멀어지면 끊김)",
+          "requires": [],
+          "pos": [
+            0,
+            0
+          ],
+          "effects": [
+            {
+              "stat": "chainWeapon.tipBindTime",
+              "op": "set",
+              "value": 1.0
+            },
+            {
+              "stat": "chainWeapon.tipChainTime",
+              "op": "set",
+              "value": 3.0
+            },
+            {
+              "stat": "chainWeapon.bindMaxTargets",
+              "op": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "cw_taut",
+          "name": "팽팽한 줄",
+          "description": "묶인 적 사이 선에 닿으면 피해·속박. 2명 이상 묶였을 때 C: 서로 충돌",
+          "requires": [
+            "cw_bind"
+          ],
+          "pos": [
+            0,
+            1
+          ],
+          "effects": [
+            {
+              "stat": "chainWeapon.tautEnabled",
+              "op": "set",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "cw_prison",
+          "name": "사슬 감옥",
+          "description": "묶인 적이 죽으면 근처 3마리에 전이. 2명 이상 묶였을 때 C: 모아서 폭발",
+          "requires": [
+            "cw_taut"
+          ],
+          "pos": [
+            0,
+            2
+          ],
+          "effects": [
+            {
+              "stat": "chainWeapon.prisonEnabled",
+              "op": "set",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "cw_spin_throw",
+          "name": "요요 투척",
+          "description": "앞+C: 당긴 적을 던졌다 되감음(왕복 2회 적중, 벽 추가 피해). ↑ 면 띄움",
+          "requires": [],
+          "pos": [
+            1,
+            0
+          ],
+          "effects": [
+            {
+              "stat": "pullChain.onPullArrive",
+              "op": "set",
+              "value": "throw"
+            }
+          ]
+        },
+        {
+          "id": "cw_slam",
+          "name": "내리찍기",
+          "description": "공중 상태인 적에게 C: 사슬로 감아 바닥에 꽂고 충격파",
+          "requires": [
+            "cw_spin_throw"
+          ],
+          "pos": [
+            1,
+            1
+          ],
+          "effects": [
+            {
+              "stat": "pullChain.slamAirborne",
+              "op": "set",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "cw_flail_storm",
+          "name": "철퇴 폭풍",
+          "description": "C 꾹: 사슬을 돌려 적을 붙잡고, 놓으면 앞·↑·↓ 로 한꺼번에 날림",
+          "requires": [
+            "cw_slam"
+          ],
+          "pos": [
+            1,
+            2
+          ],
+          "effects": [
+            {
+              "stat": "pullChain.stormEnabled",
+              "op": "set",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "cw_inertia",
+          "name": "관성 축적",
+          "description": "직접 적중으로 관성(최대 5): 일반 +1, 끝부분 +2, 관성 1당 직접 공격 +5%. 최대 관성에서 X 길게 = 강화 공격",
+          "requires": [],
+          "pos": [
+            2,
+            0
+          ],
+          "effects": [
+            {
+              "stat": "chainWeapon.inertiaEnabled",
+              "op": "set",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "cw_inertia_link",
+          "name": "관성 연계",
+          "description": "관성이 높을수록 공격 준비·회수 시간 단축(최대 -20%). 사슬 이동 뒤에도 관성·콤보 단계 유지",
+          "requires": [
+            "cw_inertia"
+          ],
+          "pos": [
+            2,
+            1
+          ],
+          "effects": [
+            {
+              "stat": "chainWeapon.linkEnabled",
+              "op": "set",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "cw_overdrive",
+          "name": "초과 소환",
+          "description": "강화 공격이 콤보 타마다 달라짐(1타 거대 분동·강한 경직 / 2타 위쪽 확대·빠른 연계 / 3타 집중 피해·충격파·방패 벗기기). 최대 관성 유지 중엔 빠른 연격",
+          "requires": [
+            "cw_inertia_link"
+          ],
+          "pos": [
+            2,
+            2
+          ],
+          "effects": [
+            {
+              "stat": "chainWeapon.overdriveEnabled",
+              "op": "set",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "page": 0
+    },
+    "dash": {
+      "name": "대시 (이동)",
+      "skills": [
+        {
+          "id": "dash_chain",
+          "name": "사슬 대시",
+          "description": "사슬로 날아감(대각선 포함). 충전 2회, 재사용 -30%",
+          "requires": [],
+          "pos": [
+            0,
+            0
+          ],
+          "effects": [
+            {
+              "stat": "dash.mode",
+              "op": "set",
+              "value": "chain"
+            },
+            {
+              "stat": "dash.directions",
+              "op": "set",
+              "value": 8
+            },
+            {
+              "stat": "chain.charges",
+              "op": "set",
+              "value": 2
+            },
+            {
+              "stat": "chain.rechargeTime",
+              "op": "mul",
+              "value": 0.7
+            }
+          ]
+        },
+        {
+          "id": "dash_recoil",
+          "name": "반동",
+          "description": "이동 직후 첫 공격 +50%, 적 0.6초 경직, 도착 0.2초 무적",
+          "requires": [
+            "dash_chain"
+          ],
+          "pos": [
+            0,
+            1
+          ],
+          "effects": [
+            {
+              "stat": "chain.recoilEnabled",
+              "op": "set",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "dash_hunter",
+          "name": "천장 사냥꾼",
+          "description": "사슬 이동 중 무적, 이동 뒤 착지하면 범위 공격",
+          "requires": [
+            "dash_recoil"
+          ],
+          "pos": [
+            0,
+            2
+          ],
+          "effects": [
+            {
+              "stat": "chain.hunterEnabled",
+              "op": "set",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "page": 0
+    },
+    "tags": {
+      "name": "공용 증강 (태그, 테스트용)",
+      "page": 1,
+      "branches": [
+        "번개",
+        "불",
+        "얼음",
+        "구속",
+        "처형"
+      ],
+      "skills": [
+        {
+          "id": "tag_lightning_1",
+          "name": "번개 1개",
+          "description": "연결 지점 적중 20%: 2명 연쇄, 스턴 0.3초",
+          "requires": [],
+          "pos": [
+            0,
+            0
+          ],
+          "effects": [
+            {
+              "stat": "tags.lightning",
+              "op": "add",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "tag_lightning_2",
+          "name": "번개 3개",
+          "description": "확률 35%, 스턴 1초",
+          "requires": [
+            "tag_lightning_1"
+          ],
+          "pos": [
+            0,
+            1
+          ],
+          "effects": [
+            {
+              "stat": "tags.lightning",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "tag_lightning_3",
+          "name": "번개 5개",
+          "description": "스턴 적 피해 +30%, 스턴 중 처치 시 번개 폭발",
+          "requires": [
+            "tag_lightning_2"
+          ],
+          "pos": [
+            0,
+            2
+          ],
+          "effects": [
+            {
+              "stat": "tags.lightning",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "tag_fire_1",
+          "name": "불 1개",
+          "description": "20% 화상: 초당 최대 체력 1.5%",
+          "requires": [],
+          "pos": [
+            1,
+            0
+          ],
+          "effects": [
+            {
+              "stat": "tags.fire",
+              "op": "add",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "tag_fire_2",
+          "name": "불 3개",
+          "description": "확률 35%, 초당 3%, 3중첩",
+          "requires": [
+            "tag_fire_1"
+          ],
+          "pos": [
+            1,
+            1
+          ],
+          "effects": [
+            {
+              "stat": "tags.fire",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "tag_fire_3",
+          "name": "불 5개",
+          "description": "화상이 끝나면 폭발해 주변에 최대 체력 비례 피해",
+          "requires": [
+            "tag_fire_2"
+          ],
+          "pos": [
+            1,
+            2
+          ],
+          "effects": [
+            {
+              "stat": "tags.fire",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "tag_ice_1",
+          "name": "얼음 1개",
+          "description": "20% 둔화 (이동 -30%)",
+          "requires": [],
+          "pos": [
+            2,
+            0
+          ],
+          "effects": [
+            {
+              "stat": "tags.ice",
+              "op": "add",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "tag_ice_2",
+          "name": "얼음 3개",
+          "description": "확률 35%, 3중첩이면 1.5초 빙결(받는 피해 +20%)",
+          "requires": [
+            "tag_ice_1"
+          ],
+          "pos": [
+            2,
+            1
+          ],
+          "effects": [
+            {
+              "stat": "tags.ice",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "tag_ice_3",
+          "name": "얼음 5개",
+          "description": "빙결된 적을 처치하면 파편, 주변 둔화",
+          "requires": [
+            "tag_ice_2"
+          ],
+          "pos": [
+            2,
+            2
+          ],
+          "effects": [
+            {
+              "stat": "tags.ice",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "tag_bind_1",
+          "name": "구속 1개",
+          "description": "동시 속박 상한 +1명",
+          "requires": [],
+          "pos": [
+            3,
+            0
+          ],
+          "effects": [
+            {
+              "stat": "tags.bind",
+              "op": "add",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "tag_bind_2",
+          "name": "구속 3개",
+          "description": "상한 +1, 속박 +0.5초, 묶인 적 받는 피해 +15%",
+          "requires": [
+            "tag_bind_1"
+          ],
+          "pos": [
+            3,
+            1
+          ],
+          "effects": [
+            {
+              "stat": "tags.bind",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "tag_bind_3",
+          "name": "구속 5개",
+          "description": "상한 +1, 묶인 적이 죽으면 근처 2명에게 전이",
+          "requires": [
+            "tag_bind_2"
+          ],
+          "pos": [
+            3,
+            2
+          ],
+          "effects": [
+            {
+              "stat": "tags.bind",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "tag_execute_1",
+          "name": "처형 1개",
+          "description": "체력 10% 이하 적 처형",
+          "requires": [],
+          "pos": [
+            4,
+            0
+          ],
+          "effects": [
+            {
+              "stat": "tags.execute",
+              "op": "add",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "tag_execute_2",
+          "name": "처형 3개",
+          "description": "15% 이하, 처형 시 주변 적 1초 도망",
+          "requires": [
+            "tag_execute_1"
+          ],
+          "pos": [
+            4,
+            1
+          ],
+          "effects": [
+            {
+              "stat": "tags.execute",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "tag_execute_3",
+          "name": "처형 5개",
+          "description": "처형 후 3초간 다음 공격 +30%",
+          "requires": [
+            "tag_execute_2"
+          ],
+          "pos": [
+            4,
+            2
+          ],
+          "effects": [
+            {
+              "stat": "tags.execute",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        }
+      ]
+    },
+    "dashLegacy": {
+      "name": "대시 (이전 설계, 숨김)",
+      "page": 2,
+      "skills": [
+        {
+          "id": "dash_diagonal",
+          "name": "대각선 대시",
+          "description": "↑↓ 와 함께 쓰면 위·아래·대각선으로 대시",
+          "requires": [],
+          "pos": [
+            0,
+            0
+          ],
+          "effects": [
+            {
+              "stat": "dash.directions",
+              "op": "set",
+              "value": 8
+            }
+          ]
+        },
+        {
+          "id": "dash_slam",
+          "name": "내리꽂기",
+          "description": "사슬로 이동한 직후 공격하면 땅에 내리꽂으며 주변에 큰 피해",
+          "requires": [
+            "dash_chain"
+          ],
+          "pos": [
+            0,
+            1
+          ],
+          "effects": [
+            {
+              "stat": "chain.slamAfterZip",
+              "op": "set",
+              "value": true
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
