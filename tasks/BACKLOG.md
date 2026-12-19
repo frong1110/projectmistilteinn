@@ -4,7 +4,8 @@
 
 | 작업 | 상태와 선행 조건 | 완료 기준 후보 |
 |---|---|---|
-| 실행 환경과 이동축 | UNKNOWN · [C02·03](../technical/ARCHITECTURE.md) | 카메라, 수평·높이·깊이축, 웹 시험과 이식 범위가 결정됨 |
+| 공통 인간형 베이스 | APPROVED 방향 / NOT_STARTED · [DEC-013](../history/decisions/DEC-013.md) | [첫 비교 장면](../design/GRAPHICS.md#첫-비교-장면)에서 사슬꾼과 간수 복장의 동작 공유, 소환점과 관절 변형 확인 |
+| 그래픽과 이동축 비교 시험 | DRAFT · [C03](../technical/ARCHITECTURE.md#그래픽-구현-후보) | [미술 기준](../design/GRAPHICS.md#전투-화면의-미술-방향)에 따라 조명 전후 타격점과 적 전조를 확인하고 감옥에서 철퇴 가림, 발판 높이와 착지 가독성, 지형 수정 비용을 비교해 시점과 렌더링 방식을 결정함 |
 | [승인된 순간이동](#순간이동-결정-순서) | APPROVED 방향 / NOT_STARTED · [C06·09](../design/COMBAT.md)와 [C24](../design/PROGRESSION.md) 대기 | 벽·공중·발판·낙사·실패·자원·충전·무적, 도착 강타와 기존 C 계열 및 적 갈고리 독립 검증 |
 | 입력과 공격 전환 | 우선순위 원칙 외 미결 · [C07–10·15–16](../design/COMBAT.md), B02–09·13 | 타별 준비·타격·필수/자유 회수와 예약표, 경직·동시 입력·강화 충돌의 결과가 결정됨 |
 | 소환 연출과 도트 | 소환 방향 APPROVED / 웹 NOT_STARTED · [C14](../design/PRESENTATION.md) | 원본 파일 대조 후 대기·1·2타 발/소환점·판정·정지·빗나감 검증. 지상 3타·공중·강타는 별도 제작 대상 |
@@ -17,11 +18,13 @@
 
 ## 순간이동 결정 순서
 
+[혼합 도약과 높이 유지](../design/COMBAT.md#혼합-도약과-공중-순간이동) 검증 후보로 발 구름과 마법진의 동기화를 확인한다. 공중 순간이동이 허용된 각 구간에서 같은 높이의 바닥과 낮은 바닥 위로 각각 이동해 출발 순간과 도착 순간의 발 높이를 같은 월드 좌표계에서 비교한다.
+
 [C04](../design/COMBAT.md#이동과-도착)의 교체 범위는 플레이어 갈고리 이동이다. 아래 순서는 결정 사이의 의존 관계를 보여 준다. 웹 시험만 요청된 경우에는 현행 측면 좌표에서 시험할 범위를 정할 수 있다.
 
 | 먼저 확인할 조건 | 그 결과로 정할 사항 | 영향받는 경로 |
 |---|---|---|
-| [실행 대상·이동축 C02·03](../technical/ARCHITECTURE.md) | [C06](../design/COMBAT.md#이동과-도착) 기본 대시 유지 여부, 방향·거리, 벽·발판·낙사와 유효 도착점 | `playerDash`, `physics`, `world` |
+| [이동축 C03](../technical/ARCHITECTURE.md) | [C06](../design/COMBAT.md#이동과-도착) 기본 대시 유지 여부, 방향·거리, 벽·발판·낙사와 유효 도착점 | `playerDash`, `physics`, `world` |
 | 도착 성공·실패, 지상·공중 구분 | 소모·충전·무적, 공중 속도·점프 횟수, 도착 이벤트 발생 조건 | `chain.updateZip`, `playerSlam.onChainArrive` |
 | 도착 이벤트와 입력 가능 시점 | [C07·09·10·15·16](../design/COMBAT.md) 예약 X와 새 X, 강타·기존 콤보·강화의 우선순위 | `player.update`, `airMoves.pickSpecialStep`, `inertia.updateBurstInput` |
 | 기본 이동 비용과 충전 방식 | [C24 해금](../design/PROGRESSION.md#c24-이동-해금-unknown), [반동·천장 사냥꾼](../design/SKILLS.md), [바람걸음·포획자](../design/AUGMENTS.md)의 계승 범위 | `skills`, `player.onKill`, `hudSlots` |
