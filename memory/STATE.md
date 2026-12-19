@@ -15,6 +15,15 @@
 
 - 2026-12-19 · [DEC-014](../history/decisions/DEC-014.md) 미술 방향 확정. B·C 참조 이미지 보존. 엔진 적용은 NOT_STARTED.
 
+- 2026-12-19 · [DEC-015](../history/decisions/DEC-015.md) 시점과 조작 확정. 본 제작 입력 구현 NOT_STARTED. 웹판 조작은 변경하지 않았다.
+
+- 2026-12-19 · [DEC-016](../history/decisions/DEC-016.md) Shift 방향 규칙 확정. 본 제작 순간이동은 NOT_STARTED.
+- 2026-12-19 · [DEC-017](../history/decisions/DEC-017.md) 당기기 후 사슬 연계 확정. 본 제작 구현 NOT_STARTED.
+
+- 2026-12-19 · [DEC-018](../history/decisions/DEC-018.md) 철퇴 폭풍 중 저속 이동 확정. 배율 미결, 본 제작 구현 NOT_STARTED.
+
+- 2026-12-19 · [DEC-019](../history/decisions/DEC-019.md) 철퇴 폭풍 피격·마무리·재사용 대기시간 확정. [DEC-020](../history/decisions/DEC-020.md)에서 지속 시간과 대기시간 수치 확정. 본 제작 구현 NOT_STARTED.
+
 ## 작업 경계
 
 문서 체계를 구축했다. 게임 구현에 착수한 작업은 없다. [후속 후보](../tasks/BACKLOG.md)의 결정 대기 항목은 승인 전까지 유지한다.
