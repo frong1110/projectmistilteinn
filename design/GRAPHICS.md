@@ -2,6 +2,12 @@
 
 **APPROVED · [DEC-013](../history/decisions/DEC-013.md)** 사슬꾼과 체형이 호환되는 인간형에 공통 3D 베이스 모델을 쓴다. 옷과 장비를 교체하고 뼈대와 동작을 재사용할 수 있게 만든다.
 
+## 사슬꾼 원화 자료
+
+[후드 착용 4면도](references/chain-wielder-hood-on.png) · [후드 미착용 4면도](references/chain-wielder-hood-off.png) · [얼굴 상세도](references/chain-wielder-face-detail.png)
+
+두 4면도는 왼쪽부터 정면, 캐릭터의 오른쪽, 후면, 왼쪽 순서다. 목 길이는 사용자가 선택한 얼굴 상세도의 원래 비율을 유지한다.
+
 ## 전투 화면의 미술 방향
 
 **APPROVED · [DEC-014](../history/decisions/DEC-014.md)** 감옥 전투 시안 B의 고밀도 픽셀 그래픽에 시안 C의 조명 표현을 결합한다.

@@ -11,7 +11,7 @@
 
 - 2026-12-19 · [본 제작 엔진 선정](../history/decisions/DEC-012.md) 완료. 자체 엔진 구현은 NOT_STARTED. [지형 구현 후보](../technical/ARCHITECTURE.md#그래픽-구현-후보)는 검토 중이다.
 
-- 2026-12-19 · [DEC-013](../history/decisions/DEC-013.md) 공통 인간형 베이스 채택. 모델 제작과 [출력 비교](../design/GRAPHICS.md#첫-비교-장면)는 NOT_STARTED.
+- 2026-12-19 · [DEC-013](../history/decisions/DEC-013.md) 공통 인간형 베이스 채택. [사슬꾼 4면도 두 장과 얼굴 상세도](../design/GRAPHICS.md#사슬꾼-원화-자료)를 등록했다. 모델 제작과 [출력 비교](../design/GRAPHICS.md#첫-비교-장면)는 NOT_STARTED.
 
 - 2026-12-19 · [DEC-014](../history/decisions/DEC-014.md) 미술 방향 확정. B·C 참조 이미지 보존. 엔진 적용은 NOT_STARTED.
 
