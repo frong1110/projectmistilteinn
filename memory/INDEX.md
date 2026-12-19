@@ -6,7 +6,8 @@
 
 | 찾는 것 | 담당 문서와 검색어 | 구현 진입점 |
 |---|---|---|
-| X, Shift, C, 버퍼, 경직, 캔슬 | [전투](../design/COMBAT.md) 입력과 전환 C07·15 | input, controls, touch, player.update, playerWeapon.updateAttack |
+| 우클릭, Space, 요요 투척, 띄우기, 내리찍기, 철퇴 폭풍 | [사슬 연계](../design/COMBAT.md#사슬-연계) · [DEC-017](../history/decisions/DEC-017.md) · [폭풍 중 이동](../design/COMBAT.md#철퇴-폭풍-중-이동) · [슈퍼아머·마무리·재사용 대기시간](../design/COMBAT.md#철퇴-폭풍-피격과-마무리) | 본 제작 전 · 웹 비교 player, chain, flailStorm |
+| WASD, 좌클릭, 360° 조준, 웹 X, Shift, C, 버퍼, 경직, 캔슬 | [본 제작 조작](../design/COMBAT.md#본-제작-조작) · [DEC-015](../history/decisions/DEC-015.md) · C07·13·15 | input, controls, touch, player.update, playerWeapon.updateAttack |
 | 순간이동, 반동, 강타, 콤보 | [전투](../design/COMBAT.md) 이동과 도착 C04·06·09 | playerDash, chain.updateZip, playerSlam.onChainArrive, airMoves |
 | 공중, 강화, 판정, 히트스톱 | [전투](../design/COMBAT.md) 관성·공중 C08·10–13·16 | inertia, attackTiming, combat, data/player.json |
 | 브레이브 슬릿, 감기, 팽팽한 줄, 요요, 폭풍 | [스킬](../design/SKILLS.md) C01·05·26 | bindChains, bindPull, yoyo, flailStorm, data/skills.json |
@@ -26,7 +27,7 @@
 | 대상 | 기획 | 웹 | 확인 심볼 |
 |---|---|---|---|
 | [C04 플레이어 갈고리 이동](../design/COMBAT.md#이동과-도착) | DEPRECATED | IMPLEMENTED · 시험 트리 | `chain.updateZip` |
-| [C04 순간이동](../design/COMBAT.md#이동과-도착) | APPROVED · [C06 혼합 도약과 높이 유지](../design/COMBAT.md#혼합-도약과-공중-순간이동) [DEC-011](../history/decisions/DEC-011.md) · 나머지 조건 DRAFT | NOT_STARTED | 교체 대상 `playerDash.useDash` |
+| [C04 순간이동](../design/COMBAT.md#이동과-도착) | APPROVED · [C06 혼합 도약과 높이 유지](../design/COMBAT.md#혼합-도약과-공중-순간이동) [DEC-011](../history/decisions/DEC-011.md) · [Shift 방향 DEC-016](../design/COMBAT.md#순간이동-방향) · 나머지 조건 DRAFT | NOT_STARTED | 교체 대상 `playerDash.useDash` |
 | [C04 도착 후 선택 강타](../design/COMBAT.md#이동과-도착) | APPROVED · 연계 우선순위 C09 UNKNOWN | IMPLEMENTED · 사슬 대시 도착 시 | `playerSlam.onChainArrive` → `airMoves.pickSpecialStep` |
 | [C11 강화 소비 단계](../design/COMBAT.md#관성-및-강화) | UNKNOWN | IMPLEMENTED · 분동 1단계부터 | `inertia.updateBurstInput` |
 | [C05 마법진 소환](../design/SKILLS.md#사슬꾼) | APPROVED | NOT_STARTED | 기존 그리기 `playerWeapon.drawChainWhip` |
