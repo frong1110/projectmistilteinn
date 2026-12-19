@@ -14,8 +14,10 @@
 | 갈래, 보상, 해금, 진화, 별가루 | [성장](../design/PROGRESSION.md) C22·24 | run, chest, skills.branchChoices, data/difficulty.json |
 | 감옥, 방, 엘리트, 그로기, 보스 | [스테이지](../design/STAGES.md) C21·23·25·28 | random, world, enemy, *AI, shield, data/levels/, data/enemies.json |
 | 성흔, 모루, 엔딩과 공개 순서 | [세계관·스포일러](../design/WORLD.md) C29–33 | 서사 구현 미확인 |
+| B안, C안, 조명, 감옥 콘셉트 | [미술 기준](../design/GRAPHICS.md#전투-화면의-미술-방향) · [DEC-014](../history/decisions/DEC-014.md) | 본 제작 전 |
+| 3D 베이스, 리깅, 픽셀화, 조명, 가림 | [그래픽 설계](../design/GRAPHICS.md) · [DEC-013](../history/decisions/DEC-013.md) | 본 제작 전 |
 | 도트, Aseprite, F21, HUD, 음향 | [표현](../design/PRESENTATION.md) C14 | playerWeapon, effects, hudSlots, audio, data/game.json |
-| Canvas, Unity, 카메라, 모듈, 빌드 | [아키텍처](../technical/ARCHITECTURE.md) C02·03 | main, gameState, data/index |
+| MonoGame, 자체 엔진, Canvas, 카메라, 그래픽 구현 | [아키텍처](../technical/ARCHITECTURE.md) C02·03 | main, gameState, data/index |
 
 ## 주요 기획과 웹 구현 대조
 
@@ -24,7 +26,7 @@
 | 대상 | 기획 | 웹 | 확인 심볼 |
 |---|---|---|---|
 | [C04 플레이어 갈고리 이동](../design/COMBAT.md#이동과-도착) | DEPRECATED | IMPLEMENTED · 시험 트리 | `chain.updateZip` |
-| [C04 순간이동](../design/COMBAT.md#이동과-도착) | APPROVED · 세부 C06 DRAFT | NOT_STARTED | 교체 대상 `playerDash.useDash` |
+| [C04 순간이동](../design/COMBAT.md#이동과-도착) | APPROVED · [C06 혼합 도약과 높이 유지](../design/COMBAT.md#혼합-도약과-공중-순간이동) [DEC-011](../history/decisions/DEC-011.md) · 나머지 조건 DRAFT | NOT_STARTED | 교체 대상 `playerDash.useDash` |
 | [C04 도착 후 선택 강타](../design/COMBAT.md#이동과-도착) | APPROVED · 연계 우선순위 C09 UNKNOWN | IMPLEMENTED · 사슬 대시 도착 시 | `playerSlam.onChainArrive` → `airMoves.pickSpecialStep` |
 | [C11 강화 소비 단계](../design/COMBAT.md#관성-및-강화) | UNKNOWN | IMPLEMENTED · 분동 1단계부터 | `inertia.updateBurstInput` |
 | [C05 마법진 소환](../design/SKILLS.md#사슬꾼) | APPROVED | NOT_STARTED | 기존 그리기 `playerWeapon.drawChainWhip` |
@@ -40,7 +42,7 @@
 
 | 확인할 질문 | 찾아갈 기록 |
 |---|---|
-| 무엇을 왜 승인했는가? | [결정 근거](../history/decisions/BASELINE.md) DEC 번호 |
+| 무엇을 왜 승인했는가? | [결정 근거](../history/decisions/BASELINE.md) · [DEC-012 본 제작 엔진](../history/decisions/DEC-012.md) |
 | 어떤 조건에서 재현했는가? | [최초 관찰 기록](../history/sessions/AUDIT.md) B 번호 |
 | 원문은 어디에 있는가? | [원문 대응표](../history/sessions/IMPORT.md) D01–D13, T01–T06, G01–G63 |
 | 구안 중 무엇이 유지되는가? | [폐기·대체 범위](../history/deprecated/README.md) |
